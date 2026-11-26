@@ -1,1 +1,1606 @@
 
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antony Tables</title>
+
+<style>
+:root {
+  --bg:#101113;
+  --panel:#191b1f;
+  --panel2:#22252a;
+  --gold:#d6b36a;
+  --gold2:#f0d99c;
+  --text:#f5f5f5;
+  --muted:#9da1a8;
+  --green:#2f9e68;
+  --yellow:#b8892e;
+  --red:#b84a4a;
+  --blue:#426da8;
+  --border:rgba(255,255,255,.08);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top right,#29251b 0,transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+.app{
+  max-width:1500px;
+  margin:auto;
+  padding:22px;
+}
+
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.logo{
+  width:58px;
+  height:58px;
+  border-radius:17px;
+  background:linear-gradient(135deg,#f0d99c,#9f7835);
+  color:#17130b;
+  display:grid;
+  place-items:center;
+  font-size:28px;
+}
+
+.brand h1{
+  margin:0;
+  font-size:27px;
+  letter-spacing:2px;
+}
+
+.brand p{
+  margin:5px 0 0;
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+}
+
+.header-date{
+  color:var(--muted);
+  font-size:14px;
+}
+
+.nav{
+  display:flex;
+  gap:10px;
+  margin-bottom:22px;
+  flex-wrap:wrap;
+}
+
+.nav button{
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--muted);
+  padding:13px 20px;
+  border-radius:13px;
+  font-weight:700;
+}
+
+.nav button.active{
+  background:linear-gradient(135deg,#e8cc8b,#b48b45);
+  color:#17130b;
+  border-color:transparent;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:22px;
+}
+
+.stat{
+  background:linear-gradient(145deg,#202226,#17191c);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+}
+
+.stat-label{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.stat-number{
+  font-size:32px;
+  font-weight:750;
+  margin-top:8px;
+}
+
+.stat-number.gold{color:var(--gold)}
+
+.panel{
+  background:rgba(25,27,31,.94);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:22px;
+  min-width:0;
+}
+
+.panel-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.panel-header h2{
+  margin:0;
+  font-size:20px;
+}
+
+.panel-header p{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.room-tabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:20px;
+}
+
+.room-tab{
+  flex:1;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px 10px;
+  color:var(--muted);
+  background:var(--panel2);
+  font-weight:650;
+}
+
+.room-tab.active{
+  background:linear-gradient(135deg,#e5c783,#b38b45);
+  color:#17130b;
+}
+
+.date-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+
+.date-row label{
+  color:var(--muted);
+  font-size:13px;
+}
+
+input,select,textarea{
+  width:100%;
+  color:var(--text);
+  background:#111316;
+  border:1px solid #34373d;
+  border-radius:11px;
+  padding:12px;
+  outline:none;
+}
+
+input:focus,select:focus,textarea:focus{
+  border-color:var(--gold);
+}
+
+.date-row input{
+  width:auto;
+  min-width:160px;
+}
+
+.table-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+}
+
+.table-card{
+  min-height:105px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:12px 6px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  color:white;
+  background:#25282d;
+  transition:.18s;
+}
+
+.table-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--gold);
+}
+
+.table-card.selected{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+
+.table-card.free{
+  background:linear-gradient(145deg,#204d39,#18372a);
+}
+
+.table-card.booked{
+  background:linear-gradient(145deg,#70551e,#493713);
+}
+
+.table-card.occupied{
+  background:linear-gradient(145deg,#793434,#492020);
+}
+
+.table-card.cleanup{
+  background:linear-gradient(145deg,#344f79,#22344d);
+}
+
+.table-number{
+  font-size:27px;
+  font-weight:800;
+}
+
+.table-status{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  text-align:center;
+}
+
+.table-info{
+  font-size:11px;
+  opacity:.8;
+}
+
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:18px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.legend span{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  display:inline-block;
+}
+
+.dot.free{background:var(--green)}
+.dot.booked{background:var(--yellow)}
+.dot.occupied{background:var(--red)}
+.dot.cleanup{background:var(--blue)}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.field label{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.field.full{grid-column:1/-1}
+
+textarea{
+  min-height:75px;
+  resize:vertical;
+}
+
+.primary-btn{
+  border:0;
+  border-radius:12px;
+  padding:14px;
+  background:linear-gradient(135deg,#e8cc8b,#b48b45);
+  color:#17130b;
+  font-weight:800;
+  width:100%;
+}
+
+.secondary-btn{
+  border:1px solid #44474d;
+  background:#25282d;
+  color:white;
+  border-radius:10px;
+  padding:10px 13px;
+}
+
+.danger-btn{
+  border:1px solid #743838;
+  background:#3a2020;
+  color:#ffb6b6;
+  border-radius:10px;
+  padding:10px 13px;
+}
+
+.form-actions{
+  display:flex;
+  gap:10px;
+  margin-top:17px;
+}
+
+.form-actions button{flex:1}
+
+.section{margin-top:22px}
+
+.reservation-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.reservation{
+  border:1px solid var(--border);
+  background:#202226;
+  border-radius:14px;
+  padding:14px;
+}
+
+.res-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.res-name{
+  font-weight:750;
+  font-size:15px;
+}
+
+.res-sub{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+  line-height:1.5;
+}
+
+.res-time{
+  color:var(--gold);
+  font-size:18px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.status-select{
+  margin-top:12px;
+  font-size:12px;
+  padding:9px;
+}
+
+.res-actions{
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+}
+
+.res-actions button{
+  flex:1;
+  font-size:12px;
+}
+
+.empty{
+  color:var(--muted);
+  text-align:center;
+  padding:25px 10px;
+  font-size:13px;
+}
+
+.search{margin-bottom:12px}
+
+.bottom-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+
+.bottom-actions button{
+  flex:1;
+  min-width:120px;
+}
+
+/* CALENDARIO SETTIMANALE */
+
+.calendar-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+
+.calendar-toolbar h2{
+  margin:0;
+  font-size:22px;
+}
+
+.calendar-toolbar p{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.calendar-controls{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.calendar-controls button{
+  border:1px solid #44474d;
+  background:#25282d;
+  color:white;
+  border-radius:10px;
+  padding:10px 14px;
+}
+
+.calendar-controls .today-btn{
+  background:linear-gradient(135deg,#e8cc8b,#b48b45);
+  color:#17130b;
+  border:0;
+  font-weight:700;
+}
+
+.calendar-week{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:8px;
+}
+
+.calendar-day{
+  min-width:0;
+  background:#202226;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:10px;
+  min-height:230px;
+}
+
+.calendar-day.today{
+  border:1px solid var(--gold);
+  box-shadow:inset 0 0 0 1px #d6b36a22;
+}
+
+.calendar-day-head{
+  text-align:center;
+  border-bottom:1px solid var(--border);
+  padding-bottom:10px;
+  margin-bottom:10px;
+}
+
+.calendar-day-name{
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.calendar-day-number{
+  font-size:23px;
+  font-weight:800;
+  margin-top:5px;
+}
+
+.calendar-day-month{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:3px;
+}
+
+.calendar-events{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.calendar-event{
+  width:100%;
+  text-align:left;
+  border:0;
+  border-radius:9px;
+  padding:8px;
+  color:white;
+  background:#3a3324;
+  border-left:3px solid var(--gold);
+  font-size:11px;
+  line-height:1.4;
+}
+
+.calendar-event.occupied{
+  background:#3d2424;
+  border-left-color:var(--red);
+}
+
+.calendar-event.cleanup{
+  background:#263449;
+  border-left-color:var(--blue);
+}
+
+.calendar-event.done{
+  background:#25282d;
+  border-left-color:#777;
+  opacity:.65;
+}
+
+.calendar-event-time{
+  color:var(--gold2);
+  font-weight:800;
+  display:block;
+  margin-bottom:3px;
+}
+
+.calendar-event-room{
+  display:block;
+  color:#c6c8cc;
+  font-size:10px;
+  margin-top:3px;
+}
+
+.calendar-more{
+  color:var(--muted);
+  font-size:10px;
+  text-align:center;
+  padding:4px;
+}
+
+.calendar-empty{
+  color:#666b73;
+  text-align:center;
+  font-size:11px;
+  padding:15px 3px;
+}
+
+.calendar-summary{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+
+.calendar-summary-item{
+  background:#25282d;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:10px 14px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.calendar-summary-item strong{
+  color:var(--gold);
+  margin-left:5px;
+}
+
+footer{
+  text-align:center;
+  color:#6f737b;
+  font-size:11px;
+  margin:30px 0 10px;
+  letter-spacing:1px;
+}
+
+.view{display:none}
+.view.active{display:block}
+
+@media(max-width:1100px){
+  .calendar-week{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+
+@media(max-width:700px){
+  .app{padding:13px}
+  .brand h1{font-size:22px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:9px}
+  .stat{padding:14px}
+  .stat-number{font-size:27px}
+  .panel{padding:15px;border-radius:18px}
+  .table-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .table-card{min-height:92px}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .room-tab{font-size:12px}
+  .calendar-week{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calendar-day{min-height:180px}
+}
+
+@media(max-width:390px){
+  .calendar-week{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="brand">
+    <div class="logo">🍕</div>
+    <div>
+      <h1>ANTONY TABLES</h1>
+      <p>GESTIONE SALA</p>
+    </div>
+  </div>
+  <div class="header-date" id="todayLabel"></div>
+</header>
+
+<nav class="nav">
+  <button class="active" data-view="tablesView">🪑 Tavoli e agenda</button>
+  <button data-view="calendarView">📅 Calendario settimanale</button>
+</nav>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-label">Prenotazioni oggi</div>
+    <div class="stat-number gold" id="statBookings">0</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Clienti attesi</div>
+    <div class="stat-number" id="statPeople">0</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Tavoli occupati</div>
+    <div class="stat-number" id="statOccupied">0</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Tavoli prenotati</div>
+    <div class="stat-number" id="statReserved">0</div>
+  </div>
+</div>
+
+<!-- SEZIONE TAVOLI -->
+
+<section class="view active" id="tablesView">
+<div class="panel">
+
+  <div class="panel-header">
+    <div>
+      <h2>Mappa della sala</h2>
+      <p>Seleziona un tavolo per inserirne la prenotazione</p>
+    </div>
+  </div>
+
+  <div class="room-tabs">
+    <button class="room-tab active" data-room="Interna">
+      Sala interna · 10
+    </button>
+    <button class="room-tab" data-room="Veranda">
+      Veranda · 22
+    </button>
+  </div>
+
+  <div class="date-row">
+    <label for="viewDate">Data del servizio</label>
+    <input type="date" id="viewDate">
+  </div>
+
+  <div class="table-grid" id="tableGrid"></div>
+
+  <div class="legend">
+    <span><i class="dot free"></i> Libero</span>
+    <span><i class="dot booked"></i> Prenotato</span>
+    <span><i class="dot occupied"></i> Occupato</span>
+    <span><i class="dot cleanup"></i> Da liberare</span>
+  </div>
+
+  <div class="section">
+    <div class="panel-header">
+      <div>
+        <h2>Nuova prenotazione</h2>
+        <p id="selectedTableLabel">Seleziona un tavolo</p>
+      </div>
+    </div>
+
+    <form id="reservationForm">
+      <input type="hidden" id="editId">
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="customer">Nome cliente *</label>
+          <input id="customer" required placeholder="Nome cliente">
+        </div>
+
+        <div class="field">
+          <label for="phone">Telefono</label>
+          <input id="phone" type="tel" placeholder="Numero cliente">
+        </div>
+
+        <div class="field">
+          <label for="people">Numero persone *</label>
+          <input id="people" type="number" min="1" required value="2">
+        </div>
+
+        <div class="field">
+          <label for="bookingDate">Data *</label>
+          <input id="bookingDate" type="date" required>
+        </div>
+
+        <div class="field">
+          <label for="bookingTime">Orario *</label>
+          <input id="bookingTime" type="time" required value="20:00">
+        </div>
+
+        <div class="field">
+          <label for="bookingRoom">Sala *</label>
+          <select id="bookingRoom">
+            <option value="Interna">Sala interna</option>
+            <option value="Veranda">Veranda</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="bookingTable">Tavolo *</label>
+          <select id="bookingTable"></select>
+        </div>
+
+        <div class="field">
+          <label for="bookingStatus">Stato</label>
+          <select id="bookingStatus">
+            <option value="booked">Prenotato</option>
+            <option value="occupied">Occupato</option>
+            <option value="cleanup">Da liberare</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="notes">Note / richieste speciali</label>
+          <textarea id="notes" placeholder="Compleanno, richieste speciali..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="primary-btn" type="submit" id="saveBtn">
+          + Salva prenotazione
+        </button>
+        <button class="secondary-btn" type="button" id="resetBtn">
+          Annulla
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="section">
+    <div class="panel-header">
+      <div>
+        <h2>Agenda prenotazioni</h2>
+        <p id="agendaDateLabel">Prenotazioni del giorno</p>
+      </div>
+    </div>
+
+    <input class="search" id="searchInput"
+      placeholder="🔎 Cerca cliente o tavolo...">
+
+    <div class="reservation-list" id="reservationList"></div>
+
+    <div class="bottom-actions">
+      <button class="secondary-btn" id="exportBtn">Esporta backup</button>
+      <button class="secondary-btn" id="importBtn">Importa backup</button>
+      <input type="file" id="importFile" accept=".json" style="display:none">
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- SEZIONE CALENDARIO -->
+
+<section class="view" id="calendarView">
+<div class="panel">
+
+  <div class="calendar-toolbar">
+    <div>
+      <h2>Calendario settimanale</h2>
+      <p>Tutte le prenotazioni da lunedì a domenica</p>
+    </div>
+
+    <div class="calendar-controls">
+      <button id="prevWeek">‹</button>
+      <button class="today-btn" id="todayWeek">Oggi</button>
+      <button id="nextWeek">›</button>
+    </div>
+  </div>
+
+  <div class="calendar-toolbar">
+    <div>
+      <h2 id="weekTitle">Settimana</h2>
+      <p id="weekRange"></p>
+    </div>
+    <div class="calendar-controls">
+      <button id="prevYear">Anno precedente</button>
+      <button id="nextYear">Anno successivo</button>
+    </div>
+  </div>
+
+  <div class="calendar-week" id="calendarWeek"></div>
+
+  <div class="calendar-summary">
+    <div class="calendar-summary-item">
+      Prenotazioni settimana <strong id="weekBookings">0</strong>
+    </div>
+    <div class="calendar-summary-item">
+      Clienti attesi <strong id="weekPeople">0</strong>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot booked"></i> Prenotato</span>
+    <span><i class="dot occupied"></i> Occupato</span>
+    <span><i class="dot cleanup"></i> Da liberare</span>
+  </div>
+
+</div>
+</section>
+
+<footer>PIZZERIA DA ANTONY · ANTONY TABLES</footer>
+</div>
+
+<script>
+const STORAGE_KEY = "antony_tables_v1";
+
+let reservations = [];
+let currentRoom = "Interna";
+let selectedTable = 1;
+let calendarDate = new Date();
+
+const $ = id => document.getElementById(id);
+
+function localDateString(date = new Date()){
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,"0");
+  const d=String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+
+function parseDate(str){
+  const [y,m,d]=str.split("-").map(Number);
+  return new Date(y,m-1,d);
+}
+
+function formatDate(str){
+  if(!str)return "";
+  return parseDate(str).toLocaleDateString("it-IT",{
+    day:"2-digit",month:"2-digit",year:"numeric"
+  });
+}
+
+function roomCount(room){
+  return room==="Interna"?10:22;
+}
+
+function roomName(room){
+  return room==="Interna"?"Sala interna":"Veranda";
+}
+
+function statusName(status){
+  return {
+    booked:"Prenotato",
+    occupied:"Occupato",
+    cleanup:"Da liberare",
+    done:"Concluso",
+    canceled:"Annullato"
+  }[status]||"Prenotato";
+}
+
+function saveData(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(reservations));
+}
+
+function loadData(){
+  try{
+    reservations=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];
+  }catch{
+    reservations=[];
+  }
+}
+
+function createId(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+}
+
+function activeReservation(r){
+  return !["done","canceled"].includes(r.status);
+}
+
+function timeToMinutes(time){
+  const [h,m]=time.split(":").map(Number);
+  return h*60+m;
+}
+
+function overlaps(a,b){
+  const startA=timeToMinutes(a.time);
+  const startB=timeToMinutes(b.time);
+  const durationA=Number(a.duration||120);
+  const durationB=Number(b.duration||120);
+
+  return startA<startB+durationB &&
+         startB<startA+durationA;
+}
+
+function hasConflict(data,editingId=null){
+  return reservations.some(r=>{
+    if(r.id===editingId)return false;
+    if(!activeReservation(r))return false;
+    if(r.date!==data.date)return false;
+    if(r.room!==data.room)return false;
+    if(Number(r.table)!==Number(data.table))return false;
+    return overlaps(r,data);
+  });
+}
+
+function getTableReservations(room,table,date){
+  return reservations
+    .filter(r=>
+      r.room===room &&
+      Number(r.table)===Number(table) &&
+      r.date===date &&
+      activeReservation(r)
+    )
+    .sort((a,b)=>a.time.localeCompare(b.time));
+}
+
+function getTableStatus(room,table,date){
+  const list=getTableReservations(room,table,date);
+
+  if(!list.length)return {status:"free",reservation:null};
+
+  const now=new Date();
+  const today=localDateString();
+  const currentMinutes=now.getHours()*60+now.getMinutes();
+
+  if(date===today){
+    const current=list.find(r=>{
+      const start=timeToMinutes(r.time);
+      const end=start+Number(r.duration||120);
+      return currentMinutes>=start&&currentMinutes<end;
+    });
+
+    if(current){
+      return {
+        status:current.status==="cleanup"?"cleanup":
+          current.status==="occupied"?"occupied":"booked",
+        reservation:current
+      };
+    }
+  }
+
+  return {
+    status:list[0].status==="occupied"?"occupied":
+      list[0].status==="cleanup"?"cleanup":"booked",
+    reservation:list[0]
+  };
+}
+
+function initTableSelect(){
+  const select=$("bookingTable");
+  select.innerHTML="";
+
+  for(let i=1;i<=roomCount($("bookingRoom").value);i++){
+    const option=document.createElement("option");
+    option.value=i;
+    option.textContent="Tavolo "+i;
+    select.appendChild(option);
+  }
+
+  select.value=selectedTable;
+}
+
+function renderTables(){
+  const grid=$("tableGrid");
+  grid.innerHTML="";
+  const date=$("viewDate").value;
+
+  for(let i=1;i<=roomCount(currentRoom);i++){
+    const info=getTableStatus(currentRoom,i,date);
+
+    const card=document.createElement("button");
+    card.type="button";
+    card.className="table-card "+info.status;
+
+    if(selectedTable===i&&$("bookingRoom").value===currentRoom){
+      card.classList.add("selected");
+    }
+
+    const number=document.createElement("div");
+    number.className="table-number";
+    number.textContent=i;
+
+    const status=document.createElement("div");
+    status.className="table-status";
+    status.textContent={
+      free:"Libero",
+      booked:"Prenotato",
+      occupied:"Occupato",
+      cleanup:"Da liberare"
+    }[info.status];
+
+    const details=document.createElement("div");
+    details.className="table-info";
+    details.textContent=info.reservation?
+      info.reservation.time+" · "+info.reservation.people+" pers.":
+      "Disponibile";
+
+    card.append(number,status,details);
+
+    card.addEventListener("click",()=>{
+      selectedTable=i;
+      $("bookingRoom").value=currentRoom;
+      $("bookingTable").value=i;
+      $("bookingDate").value=date;
+      $("selectedTableLabel").textContent=
+        roomName(currentRoom)+" · Tavolo "+i;
+      renderTables();
+    });
+
+    grid.appendChild(card);
+  }
+}
+
+function renderStats(){
+  const today=localDateString();
+
+  const todayReservations=reservations.filter(r=>
+    r.date===today&&!["done","canceled"].includes(r.status)
+  );
+
+  $("statBookings").textContent=todayReservations.length;
+  $("statPeople").textContent=todayReservations.reduce(
+    (sum,r)=>sum+Number(r.people||0),0
+  );
+  $("statOccupied").textContent=
+    todayReservations.filter(r=>r.status==="occupied").length;
+  $("statReserved").textContent=
+    todayReservations.filter(r=>r.status==="booked").length;
+}
+
+function renderReservations(){
+  const list=$("reservationList");
+  const date=$("viewDate").value;
+  const search=$("searchInput").value.toLowerCase().trim();
+
+  $("agendaDateLabel").textContent="Prenotazioni · "+formatDate(date);
+
+  const filtered=reservations
+    .filter(r=>r.date===date&&r.status!=="canceled")
+    .filter(r=>{
+      const text=[r.customer,r.phone,r.room,r.table,r.time]
+        .join(" ").toLowerCase();
+      return text.includes(search);
+    })
+    .sort((a,b)=>a.time.localeCompare(b.time));
+
+  list.innerHTML="";
+
+  if(!filtered.length){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="Nessuna prenotazione per questa data.";
+    list.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(r=>{
+    const card=document.createElement("div");
+    card.className="reservation";
+
+    const top=document.createElement("div");
+    top.className="res-top";
+
+    const left=document.createElement("div");
+    const name=document.createElement("div");
+    name.className="res-name";
+    name.textContent=r.customer;
+
+    const sub=document.createElement("div");
+    sub.className="res-sub";
+    sub.textContent=roomName(r.room)+" · Tavolo "+r.table+
+      " · "+r.people+" persone"+(r.phone?" · "+r.phone:"");
+
+    left.append(name,sub);
+
+    const time=document.createElement("div");
+    time.className="res-time";
+    time.textContent=r.time;
+
+    top.append(left,time);
+    card.appendChild(top);
+
+    if(r.notes){
+      const notes=document.createElement("div");
+      notes.className="res-sub";
+      notes.textContent="📝 "+r.notes;
+      notes.style.marginTop="8px";
+      card.appendChild(notes);
+    }
+
+    const status=document.createElement("select");
+    status.className="status-select";
+
+    [
+      ["booked","🟡 Prenotato"],
+      ["occupied","🔴 Occupato"],
+      ["cleanup","🔵 Da liberare"],
+      ["done","⚪ Concluso"]
+    ].forEach(([value,label])=>{
+      const option=document.createElement("option");
+      option.value=value;
+      option.textContent=label;
+      status.appendChild(option);
+    });
+
+    status.value=r.status;
+    status.addEventListener("change",()=>{
+      r.status=status.value;
+      saveData();
+      renderAll();
+    });
+
+    card.appendChild(status);
+
+    const actions=document.createElement("div");
+    actions.className="res-actions";
+
+    const edit=document.createElement("button");
+    edit.className="secondary-btn";
+    edit.textContent="Modifica";
+    edit.addEventListener("click",()=>editReservation(r.id));
+
+    const remove=document.createElement("button");
+    remove.className="danger-btn";
+    remove.textContent="Elimina";
+    remove.addEventListener("click",()=>deleteReservation(r.id));
+
+    actions.append(edit,remove);
+    card.appendChild(actions);
+    list.appendChild(card);
+  });
+}
+
+/* CALENDARIO */
+
+function getMonday(date){
+  const d=new Date(date);
+  d.setHours(0,0,0,0);
+  const day=d.getDay();
+  const diff=day===0?-6:1-day;
+  d.setDate(d.getDate()+diff);
+  return d;
+}
+
+function addDays(date,amount){
+  const d=new Date(date);
+  d.setDate(d.getDate()+amount);
+  return d;
+}
+
+function renderCalendar(){
+  const monday=getMonday(calendarDate);
+  const sunday=addDays(monday,6);
+
+  const startText=monday.toLocaleDateString("it-IT",{
+    day:"numeric",month:"long",year:"numeric"
+  });
+
+  const endText=sunday.toLocaleDateString("it-IT",{
+    day:"numeric",month:"long",year:"numeric"
+  });
+
+  $("weekTitle").textContent=
+    monday.toLocaleDateString("it-IT",{month:"long",year:"numeric"});
+
+  $("weekRange").textContent=startText+" — "+endText;
+
+  const calendar=$("calendarWeek");
+  calendar.innerHTML="";
+
+  let weekBookings=0;
+  let weekPeople=0;
+
+  const today=localDateString();
+
+  const dayNames=[
+    "LUNEDÌ","MARTEDÌ","MERCOLEDÌ",
+    "GIOVEDÌ","VENERDÌ","SABATO","DOMENICA"
+  ];
+
+  for(let i=0;i<7;i++){
+    const day=addDays(monday,i);
+    const dateString=localDateString(day);
+
+    const dayReservations=reservations
+      .filter(r=>r.date===dateString&&r.status!=="canceled")
+      .sort((a,b)=>a.time.localeCompare(b.time));
+
+    weekBookings+=dayReservations.filter(activeReservation).length;
+    weekPeople+=dayReservations
+      .filter(activeReservation)
+      .reduce((sum,r)=>sum+Number(r.people||0),0);
+
+    const column=document.createElement("div");
+    column.className="calendar-day";
+    if(dateString===today)column.classList.add("today");
+
+    const head=document.createElement("div");
+    head.className="calendar-day-head";
+
+    const dayName=document.createElement("div");
+    dayName.className="calendar-day-name";
+    dayName.textContent=dayNames[i];
+
+    const dayNumber=document.createElement("div");
+    dayNumber.className="calendar-day-number";
+    dayNumber.textContent=day.getDate();
+
+    const month=document.createElement("div");
+    month.className="calendar-day-month";
+    month.textContent=day.toLocaleDateString("it-IT",{
+      month:"long",year:"numeric"
+    });
+
+    head.append(dayName,dayNumber,month);
+    column.appendChild(head);
+
+    const events=document.createElement("div");
+    events.className="calendar-events";
+
+    if(!dayReservations.length){
+      const empty=document.createElement("div");
+      empty.className="calendar-empty";
+      empty.textContent="Nessuna prenotazione";
+      events.appendChild(empty);
+    }
+
+    const maxEvents=5;
+
+    dayReservations.slice(0,maxEvents).forEach(r=>{
+      const event=document.createElement("button");
+      event.type="button";
+      event.className="calendar-event "+r.status;
+
+      const time=document.createElement("span");
+      time.className="calendar-event-time";
+      time.textContent=r.time;
+
+      const customer=document.createElement("span");
+      customer.textContent=r.customer;
+
+      const room=document.createElement("span");
+      room.className="calendar-event-room";
+      room.textContent=roomName(r.room)+" · Tavolo "+r.table+
+        " · "+r.people+" pers.";
+
+      event.append(time,customer,room);
+      event.addEventListener("click",()=>{
+        editReservation(r.id);
+        document.querySelector('[data-view="tablesView"]').click();
+      });
+
+      events.appendChild(event);
+    });
+
+    if(dayReservations.length>maxEvents){
+      const more=document.createElement("div");
+      more.className="calendar-more";
+      more.textContent="+"+(dayReservations.length-maxEvents)+" altre";
+      events.appendChild(more);
+    }
+
+    column.appendChild(events);
+    calendar.appendChild(column);
+  }
+
+  $("weekBookings").textContent=weekBookings;
+  $("weekPeople").textContent=weekPeople;
+}
+
+function renderAll(){
+  renderTables();
+  renderReservations();
+  renderStats();
+  renderCalendar();
+}
+
+function resetForm(){
+  $("reservationForm").reset();
+  $("editId").value="";
+  $("people").value=2;
+  $("bookingDate").value=$("viewDate").value;
+  $("bookingTime").value="20:00";
+  $("bookingStatus").value="booked";
+  $("saveBtn").textContent="+ Salva prenotazione";
+
+  $("bookingRoom").value=currentRoom;
+  initTableSelect();
+  $("bookingTable").value=selectedTable;
+
+  $("selectedTableLabel").textContent=
+    roomName(currentRoom)+" · Tavolo "+selectedTable;
+}
+
+function editReservation(id){
+  const r=reservations.find(x=>x.id===id);
+  if(!r)return;
+
+  $("editId").value=r.id;
+  $("customer").value=r.customer;
+  $("phone").value=r.phone||"";
+  $("people").value=r.people;
+  $("bookingDate").value=r.date;
+  $("bookingTime").value=r.time;
+  $("bookingRoom").value=r.room;
+  $("bookingStatus").value=r.status;
+  $("notes").value=r.notes||"";
+
+  currentRoom=r.room;
+  selectedTable=Number(r.table);
+
+  initTableSelect();
+  $("bookingTable").value=r.table;
+
+  $("selectedTableLabel").textContent=
+    roomName(r.room)+" · Tavolo "+r.table;
+
+  $("saveBtn").textContent="Salva modifiche";
+
+  renderAll();
+
+  $("reservationForm").scrollIntoView({
+    behavior:"smooth",block:"start"
+  });
+}
+
+function deleteReservation(id){
+  const r=reservations.find(x=>x.id===id);
+  if(!r)return;
+
+  if(!confirm("Eliminare la prenotazione di "+r.customer+"?"))return;
+
+  reservations=reservations.filter(x=>x.id!==id);
+  saveData();
+  renderAll();
+  resetForm();
+}
+
+$("reservationForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const editId=$("editId").value||null;
+
+  const data={
+    id:editId||createId(),
+    customer:$("customer").value.trim(),
+    phone:$("phone").value.trim(),
+    people:Number($("people").value),
+    date:$("bookingDate").value,
+    time:$("bookingTime").value,
+    room:$("bookingRoom").value,
+    table:Number($("bookingTable").value),
+    status:$("bookingStatus").value,
+    notes:$("notes").value.trim(),
+    duration:120
+  };
+
+  if(!data.customer||!data.date||!data.time){
+    alert("Compila tutti i campi obbligatori.");
+    return;
+  }
+
+  if(data.people<1){
+    alert("Il numero di persone deve essere almeno 1.");
+    return;
+  }
+
+  if(hasConflict(data,editId)){
+    alert("Attenzione! Questo tavolo è già prenotato in un orario sovrapposto.");
+    return;
+  }
+
+  if(editId){
+    const index=reservations.findIndex(r=>r.id===editId);
+    if(index!==-1)reservations[index]=data;
+  }else{
+    reservations.push(data);
+  }
+
+  currentRoom=data.room;
+  selectedTable=data.table;
+  $("viewDate").value=data.date;
+
+  saveData();
+  renderAll();
+  resetForm();
+});
+
+$("bookingRoom").addEventListener("change",()=>{
+  currentRoom=$("bookingRoom").value;
+  selectedTable=1;
+  initTableSelect();
+  $("selectedTableLabel").textContent=
+    roomName(currentRoom)+" · Tavolo "+selectedTable;
+  renderTables();
+});
+
+$("bookingTable").addEventListener("change",()=>{
+  selectedTable=Number($("bookingTable").value);
+  renderTables();
+});
+
+document.querySelectorAll(".room-tab").forEach(button=>{
+  button.addEventListener("click",()=>{
+    currentRoom=button.dataset.room;
+    selectedTable=1;
+
+    document.querySelectorAll(".room-tab").forEach(b=>
+      b.classList.toggle("active",b===button)
+    );
+
+    $("bookingRoom").value=currentRoom;
+    initTableSelect();
+    $("bookingTable").value=selectedTable;
+
+    $("selectedTableLabel").textContent=
+      roomName(currentRoom)+" · Tavolo "+selectedTable;
+
+    renderTables();
+  });
+});
+
+$("viewDate").addEventListener("change",()=>{
+  $("bookingDate").value=$("viewDate").value;
+  renderAll();
+});
+
+$("searchInput").addEventListener("input",renderReservations);
+$("resetBtn").addEventListener("click",resetForm);
+
+/* NAVIGAZIONE SETTIMANALE */
+
+$("prevWeek").addEventListener("click",()=>{
+  calendarDate=addDays(calendarDate,-7);
+  renderCalendar();
+});
+
+$("nextWeek").addEventListener("click",()=>{
+  calendarDate=addDays(calendarDate,7);
+  renderCalendar();
+});
+
+$("todayWeek").addEventListener("click",()=>{
+  calendarDate=new Date();
+  renderCalendar();
+});
+
+$("prevYear").addEventListener("click",()=>{
+  calendarDate.setFullYear(calendarDate.getFullYear()-1);
+  renderCalendar();
+});
+
+$("nextYear").addEventListener("click",()=>{
+  calendarDate.setFullYear(calendarDate.getFullYear()+1);
+  renderCalendar();
+});
+
+/* CAMBIO SEZIONI */
+
+document.querySelectorAll(".nav button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".nav button").forEach(b=>
+      b.classList.toggle("active",b===button)
+    );
+
+    document.querySelectorAll(".view").forEach(view=>
+      view.classList.toggle("active",view.id===button.dataset.view)
+    );
+
+    renderCalendar();
+  });
+});
+
+/* BACKUP */
+
+$("exportBtn").addEventListener("click",()=>{
+  const blob=new Blob(
+    [JSON.stringify(reservations,null,2)],
+    {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="antony-tables-backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+
+$("importFile").addEventListener("change",async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+
+  try{
+    const imported=JSON.parse(await file.text());
+
+    if(!Array.isArray(imported))throw new Error();
+
+    if(!confirm("Importare il backup? Le prenotazioni attuali verranno sostituite.")){
+      return;
+    }
+
+    reservations=imported;
+    saveData();
+    renderAll();
+    alert("Backup importato correttamente!");
+  }catch{
+    alert("Impossibile importare il file.");
+  }
+
+  e.target.value="";
+});
+
+function init(){
+  loadData();
+
+  const today=localDateString();
+  $("viewDate").value=today;
+  $("bookingDate").value=today;
+
+  $("todayLabel").textContent=new Date().toLocaleDateString("it-IT",{
+    weekday:"long",day:"numeric",month:"long",year:"numeric"
+  });
+
+  calendarDate=new Date();
+  initTableSelect();
+  resetForm();
+  renderAll();
+}
+
+init();
+</script>
+</body>
+</html>
